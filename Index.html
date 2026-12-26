@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>6-Week Heavy/Light Superset Workbook</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --surface-3: #222e42;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-bd: rgba(16, 185, 129, 0.38);
+      --blue: #3b82f6;
+      --blue-bg: rgba(59, 130, 246, 0.14);
+      --blue-bd: rgba(59, 130, 246, 0.38);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bd: rgba(245, 158, 11, 0.38);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --rose-bd: rgba(244, 63, 94, 0.38);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      overflow-x: clip;
+      min-height: 100vh;
+    }
+
+    body {
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    .hidden { display: none !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+    }
+
+    button {
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(10px + var(--safe-top)) 14px 10px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .gs-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .gs-sync-badge.gs-syncing { color: #fbbf24; border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.1); }
+    .gs-sync-badge.gs-synced { color: #34d399; border-color: rgba(52,211,153,0.35); background: rgba(52,211,153,0.1); }
+    .gs-sync-badge.gs-offline { color: #f87171; border-color: rgba(248,113,113,0.35); background: rgba(248,113,113,0.1); }
+
+    .drawer-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Collapsible Tools & Export Drawer */
+    .tools-drawer {
+      max-width: 760px;
+      margin: 10px auto 0;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .overload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .overload-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .step-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      min-height: 36px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .step-btn.active {
+      background: var(--blue-bg);
+      border-color: var(--blue-bd);
+      color: #93c5fd;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .action-btn {
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .action-btn.emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: #6ee7b7; }
+    .action-btn.blue { background: var(--blue-bg); border-color: var(--blue-bd); color: #93c5fd; }
+    .action-btn.rose { background: var(--rose-bg); border-color: var(--rose-bd); color: #fda4af; }
+
+    /* Main Container */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Slim Rest Timer Dock */
+    .timer-dock {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timer-readout {
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .timer-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .timer-btn.primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Snap-Scrolling Day Pills */
+    .day-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .day-nav::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      scroll-snap-align: start;
+      white-space: nowrap;
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .day-pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .pill-remove {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.72;
+      border: 0;
+      background: rgba(0, 0, 0, 0.22);
+      color: inherit;
+      padding: 0;
+    }
+    .pill-remove:hover {
+      opacity: 1;
+      background: rgba(244, 63, 94, 0.35);
+      color: #fff;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .day-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .day-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .pill-emerald { background: var(--emerald-bg); border-color: var(--emerald-bd); color: #6ee7b7; }
+    .pill-blue { background: var(--blue-bg); border-color: var(--blue-bd); color: #93c5fd; }
+    .pill-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: #fcd34d; }
+
+    .mini-ctrl-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .mini-ctrl-btn:hover { color: var(--text); border-color: var(--blue-bd); }
+    .mini-ctrl-btn.danger:hover { color: #fda4af; border-color: var(--rose-bd); background: var(--rose-bg); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--emerald), #34d399);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Accordions (Warm-Up & Circuits) */
+    .accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Distinct Warm-Up vs Circuit color stylings */
+    .accordion.acc-warmup {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.10), var(--surface) 70%);
+      border-color: var(--amber-bd);
+    }
+    .accordion.acc-warmup .acc-title { color: #fcd34d; }
+
+    .accordion.acc-c1 {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.10), var(--surface) 70%);
+      border-color: var(--blue-bd);
+    }
+    .accordion.acc-c1 .acc-title { color: #93c5fd; }
+
+    .accordion.acc-c2 {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.10), var(--surface) 70%);
+      border-color: var(--emerald-bd);
+    }
+    .accordion.acc-c2 .acc-title { color: #6ee7b7; }
+
+    .accordion.acc-c3 {
+      background: linear-gradient(180deg, rgba(244, 63, 94, 0.10), var(--surface) 70%);
+      border-color: var(--rose-bd);
+    }
+    .accordion.acc-c3 .acc-title { color: #fda4af; }
+
+    @keyframes pulseBanner {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+        border-color: rgba(16, 185, 129, 0.85);
+        background: rgba(16, 185, 129, 0.18);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+        border-color: rgba(245, 158, 11, 0.85);
+        background: rgba(245, 158, 11, 0.18);
+      }
+    }
+
+    .summary-flash-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--emerald-bd);
+      background: var(--emerald-bg);
+      color: var(--text);
+      animation: pulseBanner 1.6s ease-in-out infinite;
+    }
+    .summary-flash-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .summary-flash-close {
+      min-width: 34px;
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .acc-header {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      min-height: 54px;
+    }
+
+    .acc-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .acc-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .acc-chevron {
+      transition: transform 0.2s ease;
+      color: var(--text-muted);
+    }
+    .acc-header[aria-expanded="true"] .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .acc-body {
+      padding: 0 12px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Round Bar */
+    .round-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .round-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .round-pill {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .round-pill.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    .round-counter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .rc-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    /* Warmup Items */
+    .warmup-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .warmup-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .warmup-info { flex: 1; min-width: 0; }
+    .warmup-title { font-size: 13px; font-weight: 700; margin: 0; }
+    .warmup-desc { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+
+    /* Exercise Cards */
+    .ex-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .slot-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .slot-Push { background: var(--blue-bg); color: #93c5fd; border: 1px solid var(--blue-bd); }
+    .slot-Pull { background: var(--emerald-bg); color: #6ee7b7; border: 1px solid var(--emerald-bd); }
+    .slot-Core { background: var(--amber-bg); color: #fcd34d; border: 1px solid var(--amber-bd); }
+    .slot-Heart.slot-Rate,
+    .slot-HeartRate,
+    .slot-Heart\ Rate { background: var(--rose-bg); color: #fda4af; border: 1px solid var(--rose-bd); }
+    .slot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ex-name-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(255,255,255,0.35);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .swap-hint {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-3);
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .ex-target {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .yt-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .set-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .set-btn {
+      min-width: 48px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--text-muted);
+    }
+    .set-btn.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052e16;
+    }
+
+    .baseline-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .baseline-input {
+      flex: 1;
+      min-width: 120px;
+      min-height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 10px;
+      color: var(--text);
+    }
+
+    .overload-calc {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tag-chip {
+      min-height: 32px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .tag-chip.active {
+      background: var(--blue-bg);
+      border-color: var(--blue-bd);
+      color: #93c5fd;
+    }
+
+    .note-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .note-input {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0 10px;
+      color: var(--text);
+    }
+    .mic-btn {
+      min-width: 44px;
+      min-height: 40px;
+      border-radius: 9px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+    }
+    .mic-btn.recording {
+      background: var(--rose-bg);
+      border-color: var(--rose-bd);
+      color: #fda4af;
+    }
+
+    /* Post-Workout Check-In Card */
+    .checkin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .checkin-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .checkin-q { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .emoji-row { display: flex; gap: 6px; }
+    .emoji-btn {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 18px;
+    }
+    .emoji-btn.active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-bd);
+    }
+    .voice-box {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .voice-textarea {
+      width: 100%;
+      min-height: 70px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px;
+      color: var(--text);
+      resize: vertical;
+    }
+
+    /* Bottom Sheet Tabs (Excel Style) */
+    .sheet-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(11, 15, 23, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sheet-bar::-webkit-scrollbar { display: none; }
+
+    .sheet-tab {
+      flex: 1;
+      min-width: 56px;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 0 10px;
+    }
+    .sheet-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Swap Bottom-Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 82vh;
+      background: var(--surface);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 14px 14px calc(18px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-title { font-size: 15px; font-weight: 800; margin: 0; }
+    .modal-sub { font-size: 11px; color: var(--text-muted); margin: 2px 0 0; }
+    .modal-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 48vh;
+      padding-right: 2px;
+    }
+    .swap-opt {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .swap-opt.active {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-bd);
+      color: #6ee7b7;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(74px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 80;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Guardrails List */
+    .gr-list { margin: 8px 0 0; padding-left: 18px; color: var(--text-muted); font-size: 13px; }
+    .gr-list li { margin-bottom: 6px; }
+    .gr-list strong { color: var(--text); }
+
+    @media (max-width: 420px) {
+      .checkin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-row">
+      <div>
+        <h1 class="brand-title">6-Week Heavy/Light Workbook</h1>
+        <p class="brand-sub">
+          <span id="active-week-title">Week 1 • +0.00% • Sleds: Sun Only</span>
+          <span id="gs-sync-badge" class="gs-sync-badge gs-local" aria-live="polite">Saved locally</span>
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="drawer-toggle" id="tools-toggle" aria-expanded="false" aria-controls="tools-drawer">
+          Tools &amp; Export
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Tools & Export Drawer -->
+    <div id="tools-drawer" class="tools-drawer hidden">
+      <div class="overload-row">
+        <span class="overload-label">Weekly Overload Step</span>
+        <div class="step-group">
+          <button type="button" class="step-btn" data-step="0.5">0.5%</button>
+          <button type="button" class="step-btn" data-step="0.75">0.75%</button>
+          <button type="button" class="step-btn" data-step="1">1.0%</button>
+        </div>
+      </div>
+
+      <div id="skipped-days-row" class="overload-row hidden">
+        <span class="overload-label">Skipped This Week</span>
+        <div id="skipped-days-list" class="step-group"></div>
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="action-btn rose" id="reset-day-btn">Reset Workout</button>
+        <button type="button" class="action-btn rose" id="reset-week-btn">Reset Week</button>
+      </div>
+      <div class="grid-2">
+        <button type="button" class="action-btn blue" id="export-csv-week">CSV (This Week)</button>
+        <button type="button" class="action-btn blue" id="export-csv-all">CSV (All 6 Weeks)</button>
+      </div>
+      <button type="button" class="action-btn emerald" id="copy-sheets-btn">Copy Google Sheets (TSV)</button>
+      <button type="button" class="action-btn emerald" id="finish-workout-btn">Finish Workout &amp; Sync ✓</button>
+      <a href="https://docs.google.com/spreadsheets/d/1-PmGVflQZc4BvzbCzQCBkt7Hn0hMJzG7D5MatwqQi8Y/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="action-btn">Open Google Sheet ↗</a>
+      <p class="day-sub" style="margin:2px 0 0;font-size:11px;line-height:1.4;">
+        Sync reminder: Changes auto-sync after 12s (or offline when back online). If you ever edit Apps Script, use <strong>Deploy → Manage deployments → Edit → New version → Deploy</strong> so your URL stays the same.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Slim Rest Timer Dock -->
+    <section class="timer-dock" aria-label="Rest Timer">
+      <div class="timer-top">
+        <span id="timer-display" class="timer-readout">01:00</span>
+        <div class="timer-btns">
+          <button type="button" id="timer-start" class="timer-btn primary">Start</button>
+          <button type="button" id="timer-reset" class="timer-btn">Reset</button>
+          <button type="button" id="timer-presets-toggle" class="timer-btn">Presets</button>
+        </div>
+      </div>
+      <div id="timer-presets" class="timer-presets hidden">
+        <button type="button" class="step-btn" data-sec="30">30s</button>
+        <button type="button" class="step-btn" data-sec="45">45s</button>
+        <button type="button" class="step-btn" data-sec="60">60s</button>
+        <button type="button" class="step-btn" data-sec="90">90s</button>
+        <button type="button" class="step-btn" data-sec="120">2m</button>
+      </div>
+    </section>
+
+    <!-- Snap-Scrolling Flexible Workout Focus Pills -->
+    <nav class="day-nav" id="day-nav" aria-label="Workout Focuses"></nav>
+
+    <!-- Active Content Area -->
+    <div id="app-content"></div>
+  </main>
+
+  <!-- Excel-Style Bottom Sheet Tabs -->
+  <nav class="sheet-bar" aria-label="Workbook Sheets">
+    <button type="button" class="sheet-tab" data-sheet="week1">W1</button>
+    <button type="button" class="sheet-tab" data-sheet="week2">W2</button>
+    <button type="button" class="sheet-tab" data-sheet="week3">W3</button>
+    <button type="button" class="sheet-tab" data-sheet="week4">W4</button>
+    <button type="button" class="sheet-tab" data-sheet="week5">W5</button>
+    <button type="button" class="sheet-tab" data-sheet="week6">W6</button>
+    <button type="button" class="sheet-tab" data-sheet="guardrails">Guardrails</button>
+  </nav>
+
+  <!-- Click-to-Swap Bottom Sheet Modal -->
+  <div id="swap-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="swap-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="swap-modal-title" class="modal-title">Swap Exercise</h3>
+          <p id="swap-modal-sub" class="modal-sub">Filtered by muscle group &amp; classification</p>
+        </div>
+        <button type="button" id="swap-modal-close" class="mini-ctrl-btn">Close</button>
+      </div>
+      <div id="swap-modal-list" class="modal-list"></div>
+      <div class="note-row">
+        <input type="text" id="swap-custom-input" class="note-input" placeholder="Custom exercise name..." />
+        <button type="button" id="swap-custom-save" class="action-btn emerald">Save</button>
+      </div>
+      <button type="button" id="swap-reset-btn" class="action-btn rose">Reset to Default</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ============================================================
+    // GOOGLE SHEETS SYNC CONFIG
+    // ============================================================
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxYs371i-hcQq1E79FuepoumVJB5k39MjZMdlzcOCnPyBtHkRfuoomaxDqQlAbgyyHUYw/exec";
+
+    const SYNC_STORAGE_KEYS = {
+      SESSION: "wt_active_session_v1",
+      QUEUE: "wt_offline_sync_queue_v1"
+    };
+    const SYNC_CONFIG = {
+      DEBOUNCE_MS: 12000,
+      INACTIVITY_LIMIT_MS: 2 * 60 * 60 * 1000
+    };
+
+    // ============================================================
+    // DATA: 15-Min Warm-Up & 5 Flexible Workouts (Sunday-Only Sleds)
+    // ============================================================
+    const WARMUP_DATA = [
+      { id: "w1", time: "0:00–3:00", title: "Backward Flush", desc: "Backward treadmill walk (off/low incline) or elliptical easy ramp." },
+      { id: "w2", time: "3:00–6:00", title: "ATG Ankle & Knee Prep", desc: "Tibialis raises (15–20), Patrick/Poliquin step-ups (8–10/side), 90/90 hip switches." },
+      { id: "w3", time: "6:00–9:00", title: "Spine 4-Way & Decompression", desc: "Supported Jefferson-style fold, cat-cow w/ lateral reach, feet-supported dead hang." },
+      { id: "w4", time: "9:00–12:00", title: "Hip Flexor & T-Spine", desc: "Half-kneeling hip-flexor lunge (posterior tilt) + thoracic open-books (6/side)." },
+      { id: "w5", time: "12:00–15:00", title: "Brace & Primer", desc: "Forearm plank exhale brace (45s), dead bug/bird-dog pauses, light Push/Pull or jump rope." }
+    ];
+
+    const QUICK_TAGS = ["Good", "Increase Weight", "Too Heavy", "Back Twinge", "Shoulder Pinch", "Swapped"];
+
+    const WORKOUT_DATA = {
+      day1: {
+        dayLabel: "Back/Chest",
+        muscleGroup: "Back & Chest",
+        title: "Back & Chest (Heavy)",
+        subtitle: "Neutral/incline pressing, chest-supported pulls, heavy carries & bracing.",
+        badge: "HEAVY • NO SLEDS",
+        badgeClass: "pill-blue",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Primary Strength + Carry", defaultRounds: 3, exercises: [
+            { id: "d1c1p1", slot: "Push", name: "Neutral-Grip Incline DB Press", target: "6–8 reps" },
+            { id: "d1c1p2", slot: "Pull", name: "Chest-Supported Machine / DB Row", target: "6–8 reps" },
+            { id: "d1c1c1", slot: "Core", name: "Heavy Farmer's Carry (Brace)", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d1c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Angles + Extension", defaultRounds: 3, exercises: [
+            { id: "d1c2p1", slot: "Push", name: "Cable Chest Press / Incline Machine", target: "8–10 reps" },
+            { id: "d1c2p2", slot: "Pull", name: "Back-Extension / NordBench (Extension)", target: "8–10 reps" },
+            { id: "d1c2c1", slot: "Core", name: "Pallof Press Hold/Pulse", target: "8–10/side" },
+            { id: "d1c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Burnout + Flush", defaultRounds: 3, exercises: [
+            { id: "d1c3p1", slot: "Push", name: "Weighted or Incline Push-Up", target: "8–12 reps" },
+            { id: "d1c3p2", slot: "Pull", name: "Straight-Arm Cable Pulldown", target: "10–12 reps" },
+            { id: "d1c3c1", slot: "Core", name: "Forearm Plank (Exhale Brace)", target: "30–45 sec", scaleBase: 40, scaleUnit: "sec" },
+            { id: "d1c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day2: {
+        dayLabel: "Legs Light",
+        muscleGroup: "Legs (ATG / Plyo / Iso / Sleds)",
+        title: "Legs Light (ATG, Plyo, Iso & Sleds)",
+        subtitle: "ATG resilience, sled work, plyometrics, single-leg box jumps, isometrics & explosiveness.",
+        badge: "LIGHT • ATG / PLYO / SLEDS",
+        badgeClass: "pill-emerald",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • ATG, Explosive & Isometric", defaultRounds: 3, exercises: [
+            { id: "d2c1p1", slot: "Push", name: "Single-Leg Box Jump (Stick Landing)", target: "5/leg explosive" },
+            { id: "d2c1p2", slot: "Pull", name: "Backward Sled Drag", target: "2 min steady", scaleBase: 120, scaleUnit: "sec" },
+            { id: "d2c1c1", slot: "Core", name: "Spanish Squat / Wall-Sit Iso Hold", target: "35–45 sec", scaleBase: 40, scaleUnit: "sec" },
+            { id: "d2c1h1", slot: "Heart Rate", name: "Jump Rope (Boxer Step)", target: "60 sec", scaleBase: 60, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • ATG Knee, Plyo & Sled Power", defaultRounds: 3, exercises: [
+            { id: "d2c2p1", slot: "Push", name: "ATG Split Squat (Full Range)", target: "6–8/leg" },
+            { id: "d2c2p2", slot: "Pull", name: "Broad Jump to Stick / Tuck Jump", target: "5–6 reps" },
+            { id: "d2c2c1", slot: "Core", name: "Suitcase Carry (Side-Bend/Anti-Lat)", target: "30 yd/side", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d2c2h1", slot: "Heart Rate", name: "Jump Rope (Boxer Step)", target: "60 sec", scaleBase: 60, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Tendon Iso & Calf/Tib Engine", defaultRounds: 3, exercises: [
+            { id: "d2c3p1", slot: "Push", name: "Poliquin Step-Up + Bent-Knee Calf Iso", target: "8–10/leg + 30s" },
+            { id: "d2c3p2", slot: "Pull", name: "Sliding Hamstring Curl / SL Bridge Iso", target: "8–10/side" },
+            { id: "d2c3c1", slot: "Core", name: "Copenhagen or Side Plank", target: "25–35 sec/side", scaleBase: 30, scaleUnit: "sec" },
+            { id: "d2c3h1", slot: "Heart Rate", name: "Jump Rope (Boxer Step)", target: "60 sec", scaleBase: 60, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day3: {
+        dayLabel: "Shoulders/Arms",
+        muscleGroup: "Shoulders & Arms",
+        title: "Shoulders & Arms (Heavy)",
+        subtitle: "Shoulder-safe landmine/cable angles, heavy carries & bracing.",
+        badge: "HEAVY • NO SLEDS",
+        badgeClass: "pill-blue",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Shoulder-Safe Heavy + Carry", defaultRounds: 3, exercises: [
+            { id: "d3c1p1", slot: "Push", name: "Half-Kneeling Landmine Press", target: "6–8/side" },
+            { id: "d3c1p2", slot: "Pull", name: "Cable Face Pull w/ Ext. Rotation", target: "10–12 reps" },
+            { id: "d3c1c1", slot: "Core", name: "Heavy Trap-Bar / KB Farmer's Carry", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d3c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Arms + Suitcase Carry", defaultRounds: 3, exercises: [
+            { id: "d3c2p1", slot: "Push", name: "Rope Triceps Pressdown", target: "8–10 reps" },
+            { id: "d3c2p2", slot: "Pull", name: "Incline DB or Cable Curl", target: "8–10 reps" },
+            { id: "d3c2c1", slot: "Core", name: "Heavy Suitcase Carry", target: "30 yd/side", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d3c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Rear Delt + Core/Brace", defaultRounds: 3, exercises: [
+            { id: "d3c3p1", slot: "Push", name: "Close-Grip Push-Up / Machine Dip", target: "8–12 reps" },
+            { id: "d3c3p2", slot: "Pull", name: "Chest-Supported Rear-Delt Fly", target: "12–15 reps" },
+            { id: "d3c3c1", slot: "Core", name: "Parallettes L-Sit / Forearm Plank", target: "15–30 sec", scaleBase: 25, scaleUnit: "sec" },
+            { id: "d3c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day4: {
+        dayLabel: "Cardio",
+        muscleGroup: "Cardio & Conditioning",
+        title: "Cardio (Simple Minutes)",
+        subtitle: "Keep it simple: 3 steady minute-based cardio blocks (swap any option if needed).",
+        badge: "CARDIO ONLY • 3 BLOCKS",
+        badgeClass: "pill-rose",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Cardio Session • 3 Exercises (Minutes)", defaultRounds: 1, exercises: [
+            { id: "d4c1p1", slot: "Heart Rate", name: "Elliptical", target: "20 min", scaleBase: 20, scaleUnit: "min" },
+            { id: "d4c1p2", slot: "Heart Rate", name: "Peloton", target: "20 min", scaleBase: 20, scaleUnit: "min" },
+            { id: "d4c1c1", slot: "Heart Rate", name: "Boxing (Heavy Bag / Mitts / Shadowboxing)", target: "49 min", scaleBase: 49, scaleUnit: "min" }
+          ]}
+        ]
+      },
+      day5: {
+        dayLabel: "Legs Heavy",
+        muscleGroup: "Legs (Traditional Strength)",
+        title: "Legs Heavy (Traditional Strength)",
+        subtitle: "Classic heavy strength training: squats, leg press, RDLs, hip thrusts, leg curls & carries.",
+        badge: "HEAVY • TRADITIONAL STRENGTH",
+        badgeClass: "pill-blue",
+        isSunday: true,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Primary Squat & Hamstring", defaultRounds: 3, exercises: [
+            { id: "d5c1p1", slot: "Push", name: "Back Squat or Heavy Leg Press", target: "5–8 reps" },
+            { id: "d5c1p2", slot: "Pull", name: "Romanian Deadlift (DB / Trap Bar)", target: "6–8 reps" },
+            { id: "d5c1c1", slot: "Core", name: "Heavy Farmer's Carry", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d5c1h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Unilateral & Posterior Chain", defaultRounds: 3, exercises: [
+            { id: "d5c2p1", slot: "Push", name: "Bulgarian Split Squat (RFESS)", target: "6–8/leg" },
+            { id: "d5c2p2", slot: "Pull", name: "Seated or Lying Leg Curl", target: "8–10 reps" },
+            { id: "d5c2c1", slot: "Core", name: "Heavy Suitcase Carry", target: "30–40 yd/side", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d5c2h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Glutes, Calves & Bracing", defaultRounds: 3, exercises: [
+            { id: "d5c3p1", slot: "Push", name: "Barbell / Machine Hip Thrust", target: "8–10 reps" },
+            { id: "d5c3p2", slot: "Pull", name: "Standing Calf Raise + Back Extension", target: "10–12 reps" },
+            { id: "d5c3c1", slot: "Core", name: "Dual-KB Rack Carry", target: "25–30 yd", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d5c3h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day6: {
+        dayLabel: "Shoulders",
+        muscleGroup: "Shoulders",
+        title: "Shoulders (Standalone)",
+        subtitle: "Shoulder-safe landmine/cable pressing, rear-delt/rotator pulls, carries & conditioning.",
+        badge: "SHOULDERS • NO SLEDS",
+        badgeClass: "pill-blue",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Primary Press + Scapular Pull", defaultRounds: 3, exercises: [
+            { id: "d6c1p1", slot: "Push", name: "Half-Kneeling Landmine Press", target: "6–8/side" },
+            { id: "d6c1p2", slot: "Pull", name: "Cable Face Pull w/ Ext. Rotation", target: "10–12 reps" },
+            { id: "d6c1c1", slot: "Core", name: "Heavy Trap-Bar / KB Farmer's Carry", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d6c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Delts + Suitcase Brace", defaultRounds: 3, exercises: [
+            { id: "d6c2p1", slot: "Push", name: "Neutral-Grip High-Incline DB Press", target: "8–10 reps" },
+            { id: "d6c2p2", slot: "Pull", name: "Chest-Supported Rear-Delt Fly", target: "12–15 reps" },
+            { id: "d6c2c1", slot: "Core", name: "Heavy Suitcase Carry", target: "30 yd/side", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d6c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Lateral + Postural Flush", defaultRounds: 3, exercises: [
+            { id: "d6c3p1", slot: "Push", name: "Cable / DB Lateral Raise", target: "12–15 reps" },
+            { id: "d6c3p2", slot: "Pull", name: "Prone Y/T Raises / Band Pull-Apart", target: "12–15 reps" },
+            { id: "d6c3c1", slot: "Core", name: "Pallof Press Hold/Pulse", target: "8–10/side" },
+            { id: "d6c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day7: {
+        dayLabel: "Arms",
+        muscleGroup: "Arms",
+        title: "Arms (Standalone)",
+        subtitle: "Elbow-friendly triceps pushes, biceps pulls, grip/bracing carries & conditioning.",
+        badge: "ARMS • NO SLEDS",
+        badgeClass: "pill-emerald",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Heavy Arms + Carry", defaultRounds: 3, exercises: [
+            { id: "d7c1p1", slot: "Push", name: "Close-Grip Push-Up / Machine Dip", target: "8–10 reps" },
+            { id: "d7c1p2", slot: "Pull", name: "Incline DB or Cable Curl", target: "8–10 reps" },
+            { id: "d7c1c1", slot: "Core", name: "Heavy Farmer's Carry (Grip & Brace)", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d7c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Isolation Pump", defaultRounds: 3, exercises: [
+            { id: "d7c2p1", slot: "Push", name: "Rope Triceps Pressdown", target: "10–12 reps" },
+            { id: "d7c2p2", slot: "Pull", name: "Hammer Curl (DB / Rope)", target: "10–12 reps" },
+            { id: "d7c2c1", slot: "Core", name: "Dual-KB Rack Carry", target: "30 yd", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d7c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Burnout + Brace", defaultRounds: 3, exercises: [
+            { id: "d7c3p1", slot: "Push", name: "Overhead Cable Triceps Ext", target: "10–12 reps" },
+            { id: "d7c3p2", slot: "Pull", name: "Spider Curl / EZ-Bar Preacher Curl", target: "10–12 reps" },
+            { id: "d7c3c1", slot: "Core", name: "Parallettes L-Sit / Forearm Plank", target: "25–40 sec", scaleBase: 35, scaleUnit: "sec" },
+            { id: "d7c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day8: {
+        dayLabel: "Chest/Arms",
+        muscleGroup: "Chest & Arms",
+        title: "Chest & Arms (Mix)",
+        subtitle: "Chest pressing & triceps push slots balanced with biceps/scapular pulls, core & cardio.",
+        badge: "MIX • CHEST / ARMS",
+        badgeClass: "pill-blue",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Primary Chest + Biceps", defaultRounds: 3, exercises: [
+            { id: "d8c1p1", slot: "Push", name: "Neutral-Grip Incline DB Press", target: "6–8 reps" },
+            { id: "d8c1p2", slot: "Pull", name: "Incline DB or Cable Curl", target: "8–10 reps" },
+            { id: "d8c1c1", slot: "Core", name: "Heavy Farmer's Carry (Brace)", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d8c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Chest Fly/Press + Hammer", defaultRounds: 3, exercises: [
+            { id: "d8c2p1", slot: "Push", name: "Cable Chest Press / Machine Press", target: "8–10 reps" },
+            { id: "d8c2p2", slot: "Pull", name: "Hammer Curl (DB / Rope)", target: "10–12 reps" },
+            { id: "d8c2c1", slot: "Core", name: "Pallof Press Hold/Pulse", target: "8–10/side" },
+            { id: "d8c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Triceps + Rear-Delt Balance", defaultRounds: 3, exercises: [
+            { id: "d8c3p1", slot: "Push", name: "Rope Triceps Pressdown", target: "10–12 reps" },
+            { id: "d8c3p2", slot: "Pull", name: "Cable Face Pull w/ Ext. Rotation", target: "12–15 reps" },
+            { id: "d8c3c1", slot: "Core", name: "Forearm Plank (Exhale Brace)", target: "30–45 sec", scaleBase: 40, scaleUnit: "sec" },
+            { id: "d8c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day9: {
+        dayLabel: "Back/Arms",
+        muscleGroup: "Back & Arms",
+        title: "Back & Arms (Mix)",
+        subtitle: "Chest-supported rows & biceps pulls balanced with triceps push slots, carries & cardio.",
+        badge: "MIX • BACK / ARMS",
+        badgeClass: "pill-emerald",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Heavy Row + Triceps", defaultRounds: 3, exercises: [
+            { id: "d9c1p1", slot: "Push", name: "Close-Grip Push-Up / Machine Dip", target: "8–10 reps" },
+            { id: "d9c1p2", slot: "Pull", name: "Chest-Supported Machine / DB Row", target: "6–8 reps" },
+            { id: "d9c1c1", slot: "Core", name: "Heavy Suitcase Carry", target: "30 yd/side", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d9c1h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • Pulldown + Triceps Ext", defaultRounds: 3, exercises: [
+            { id: "d9c2p1", slot: "Push", name: "Rope Triceps Pressdown", target: "10–12 reps" },
+            { id: "d9c2p2", slot: "Pull", name: "Neutral-Grip Lat Pulldown", target: "8–10 reps" },
+            { id: "d9c2c1", slot: "Core", name: "Dual-KB Rack Carry", target: "30 yd", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d9c2h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Biceps + Extension", defaultRounds: 3, exercises: [
+            { id: "d9c3p1", slot: "Push", name: "Overhead Cable Triceps Ext", target: "10–12 reps" },
+            { id: "d9c3p2", slot: "Pull", name: "Incline DB Curl / Spider Curl", target: "10–12 reps" },
+            { id: "d9c3c1", slot: "Core", name: "Dead Bug w/ Heel-Tap / Plank", target: "30–45 sec", scaleBase: 40, scaleUnit: "sec" },
+            { id: "d9c3h1", slot: "Heart Rate", name: "Shadowboxing (In Place)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      },
+      day10: {
+        dayLabel: "Back/Shoulders",
+        muscleGroup: "Back & Shoulders",
+        title: "Back & Shoulders (Mix)",
+        subtitle: "Postural upper-back rows paired with shoulder-safe pressing, carries & conditioning.",
+        badge: "MIX • BACK / SHOULDERS",
+        badgeClass: "pill-amber",
+        isSunday: false,
+        circuits: [
+          { id: "c1", name: "Circuit 1 • Landmine Press + Heavy Row", defaultRounds: 3, exercises: [
+            { id: "d10c1p1", slot: "Push", name: "Half-Kneeling Landmine Press", target: "6–8/side" },
+            { id: "d10c1p2", slot: "Pull", name: "Chest-Supported DB / Machine Row", target: "6–8 reps" },
+            { id: "d10c1c1", slot: "Core", name: "Heavy Trap-Bar / KB Farmer's Carry", target: "30–40 yd", scaleBase: 35, scaleUnit: "yd" },
+            { id: "d10c1h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c2", name: "Circuit 2 • High-Incline + Pulldown", defaultRounds: 3, exercises: [
+            { id: "d10c2p1", slot: "Push", name: "Neutral-Grip High-Incline DB Press", target: "8–10 reps" },
+            { id: "d10c2p2", slot: "Pull", name: "Straight-Arm Cable Pulldown", target: "10–12 reps" },
+            { id: "d10c2c1", slot: "Core", name: "Heavy Suitcase Carry", target: "30 yd/side", scaleBase: 30, scaleUnit: "yd" },
+            { id: "d10c2h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]},
+          { id: "c3", name: "Circuit 3 • Lateral + Rear Delt", defaultRounds: 3, exercises: [
+            { id: "d10c3p1", slot: "Push", name: "Cable / DB Lateral Raise", target: "12–15 reps" },
+            { id: "d10c3p2", slot: "Pull", name: "Cable Face Pull / Rear-Delt Fly", target: "12–15 reps" },
+            { id: "d10c3c1", slot: "Core", name: "Pallof Press Hold/Pulse", target: "8–10/side" },
+            { id: "d10c3h1", slot: "Heart Rate", name: "Jump Rope (Crisp Cadence)", target: "60–90 sec", scaleBase: 75, scaleUnit: "sec" }
+          ]}
+        ]
+      }
+    };
+
+    const SWAP_LIBRARY = {
+      day1: {
+        Push: ["Neutral-Grip Incline DB Press", "Flat Dumbbell Press", "Cable Chest Press", "Machine Chest Press", "Incline Push-Up", "Weighted Push-Up", "Floor Press (DB)", "Landmine Chest Press", "Pec Deck Fly", "Single-Arm Cable Press"],
+        Pull: ["Chest-Supported DB Row", "Chest-Supported Machine Row", "Neutral-Grip Lat Pulldown", "Straight-Arm Cable Pulldown", "Seated Cable Row", "Seal Row", "Single-Arm Cable Row", "Assisted Pull-Up", "Back-Extension / NordBench", "TRX Inverted Row"],
+        Core: ["Heavy Farmer's Carry", "Suitcase Carry", "Pallof Press Hold/Pulse", "Forearm Plank (Exhale Brace)", "Dead Bug w/ Heel-Tap", "Dual-KB Rack Carry", "Cable Chop (Tall)", "Bird-Dog Pause"],
+        "Heart Rate": ["Jump Rope (Crisp Cadence)", "Elliptical Sprint Intervals", "Peloton Climb Surge", "Backward Treadmill Walk", "Shadowboxing Burst", "Assault/Air Bike Intervals"]
+      },
+      day2: {
+        Push: ["Single-Leg Box Jump (Stick Landing)", "ATG Split Squat", "Poliquin Step-Up", "Patrick Step-Up", "Box Jump (Countermovement)", "Split-Squat Jump (Light)", "Spanish Squat Iso Hold", "Wall Sit Iso", "Bent-Knee Calf Raise", "Tibialis Raise"],
+        Pull: ["Backward Sled Drag", "Broad Jump to Stick", "Tuck Jump", "Sliding Hamstring Curl", "Single-Leg Glute Bridge Iso", "Supported Jefferson Curl", "Banded Hip-Hinge Flow", "Reverse Nordic Regression", "Pogo Hops (Ankle Stiffness)"],
+        Core: ["Spanish Squat / Wall-Sit Iso Hold", "Elevated Lean-Back Hold", "L-Sit Tuck Regression", "Suitcase Carry", "Copenhagen Plank", "Side Plank Iso", "Dead Bug Pause", "Bird-Dog Hold"],
+        "Heart Rate": ["Light Sled Push (Explosive Strides)", "Backward Sled Drag", "Backward Treadmill Walk", "Jump Rope (Boxer Step)", "Peloton Zone 2 / Surges", "Elliptical Steady / Surge", "Shadowboxing Footwork"]
+      },
+      day3: {
+        Push: ["Half-Kneeling Landmine Press", "Neutral-Grip High-Incline DB Press", "Cable Shoulder Press", "Rope Triceps Pressdown", "Close-Grip Push-Up", "Machine Dip (Pain-Free)", "Overhead Cable Triceps Ext", "Lateral Raise (Cable/DB)", "Front Raise (Light Plate)"],
+        Pull: ["Cable Face Pull w/ Ext. Rotation", "Chest-Supported Rear-Delt Fly", "Incline DB Curl", "Cable Curl", "Hammer Curl", "Band Pull-Apart Iso", "Reverse Cable Fly", "Spider Curl (Incline)", "Prone Y/T Raises"],
+        Core: ["Heavy Trap-Bar Farmer's Carry", "Heavy Suitcase Carry", "Parallettes L-Sit / Tuck", "Forearm Plank", "Pallof Press Hold", "Ab-Wheel Rollout (Short)", "Cable Crunch (Controlled)"],
+        "Heart Rate": ["Jump Rope Intervals", "Elliptical Intervals", "Boxing Bag / Mitts Burst", "Peloton Surge", "Shadowboxing Combos"]
+      },
+      day4: {
+        "Heart Rate": ["Heavy Bag / Mitts Power Round", "Boxing Speed-Bag / Combo Burnout", "Shadowboxing Footwork & Slips", "Treadmill Incline Sprint / Fast Walk", "Treadmill Easy Flush / Jog", "Backward Treadmill Walk (Flush)", "Jump Rope (Crisp Cadence)", "Jump Rope (Boxer Step)", "Elliptical Climb Intervals", "Peloton Climb / Cadence Surge", "Peloton Zone 2 Cool-Down", "Assault / Air Bike Burst", "Rowing Machine Intervals"]
+      },
+      day5: {
+        Push: ["Back Squat", "Heavy Leg Press", "Hack Squat", "Goblet Squat (Heavy)", "Bulgarian Split Squat (RFESS)", "Barbell / Machine Hip Thrust", "Walking Lunge (DB)", "Box Squat", "Front Squat"],
+        Pull: ["Romanian Deadlift (DB / Trap Bar)", "Seated Leg Curl", "Lying Leg Curl", "Standing Calf Raise", "Back-Extension / NordBench", "Cable Pull-Through", "Single-Leg RDL (Supported)", "Good Morning (Light/Controlled)", "Glute-Ham Raise"],
+        Core: ["Heavy Farmer's Carry", "Heavy Suitcase Carry", "Dual-KB Rack Carry", "Pallof Press Hold", "Forearm Plank (Weighted)", "Side Plank Iso", "Ab-Wheel Rollout"],
+        "Heart Rate": ["Elliptical Steady / Flush", "Peloton Climb Flush", "Treadmill Incline Walk", "Jump Rope", "Backward Treadmill Walk"]
+      },
+      day6: {
+        Push: ["Half-Kneeling Landmine Press", "Neutral-Grip High-Incline DB Press", "Cable Shoulder Press", "Cable / DB Lateral Raise", "Front Raise (Light Plate)", "Arnold Press (Controlled)", "Machine Shoulder Press"],
+        Pull: ["Cable Face Pull w/ Ext. Rotation", "Chest-Supported Rear-Delt Fly", "Band Pull-Apart Iso", "Reverse Cable Fly", "Prone Y/T Raises", "TRX Rear-Delt Row"],
+        Core: ["Heavy Trap-Bar Farmer's Carry", "Heavy Suitcase Carry", "Pallof Press Hold/Pulse", "Forearm Plank (Exhale Brace)", "Dead Bug Pause", "Side Plank Iso"],
+        "Heart Rate": ["Jump Rope Intervals", "Elliptical Climb Intervals", "Boxing Bag / Shadowboxing Burst", "Peloton Surge", "Treadmill Incline Walk"]
+      },
+      day7: {
+        Push: ["Close-Grip Push-Up", "Machine Dip (Pain-Free)", "Rope Triceps Pressdown", "Overhead Cable Triceps Ext", "Straight-Bar Pressdown", "Single-Arm Cable Kickback", "EZ-Bar Skullcrusher (Controlled)"],
+        Pull: ["Incline DB Curl", "Cable Curl", "Hammer Curl (DB / Rope)", "Spider Curl (Incline)", "EZ-Bar Preacher Curl", "Reverse Curl (Forearms)", "Concentration Curl"],
+        Core: ["Heavy Farmer's Carry (Grip & Brace)", "Dual-KB Rack Carry", "Parallettes L-Sit / Tuck", "Forearm Plank", "Suitcase Carry", "Ab-Wheel Rollout (Short)"],
+        "Heart Rate": ["Jump Rope (Crisp Cadence)", "Elliptical Sprint Intervals", "Boxing Speed-Bag / Mitts Burst", "Peloton Climb Surge", "Shadowboxing Combos"]
+      },
+      day8: {
+        Push: ["Neutral-Grip Incline DB Press", "Flat Dumbbell Press", "Cable Chest Press", "Machine Chest Press", "Incline Push-Up", "Pec Deck Fly", "Rope Triceps Pressdown", "Overhead Cable Triceps Ext", "Close-Grip Push-Up"],
+        Pull: ["Incline DB Curl", "Cable Curl", "Hammer Curl (DB / Rope)", "Spider Curl (Incline)", "Cable Face Pull w/ Ext. Rotation", "Chest-Supported Rear-Delt Fly", "Band Pull-Apart Iso"],
+        Core: ["Heavy Farmer's Carry (Brace)", "Pallof Press Hold/Pulse", "Forearm Plank (Exhale Brace)", "Suitcase Carry", "Dead Bug w/ Heel-Tap", "Dual-KB Rack Carry"],
+        "Heart Rate": ["Jump Rope (Crisp Cadence)", "Elliptical Sprint Intervals", "Peloton Climb Surge", "Shadowboxing Burst", "Assault/Air Bike Intervals"]
+      },
+      day9: {
+        Push: ["Close-Grip Push-Up", "Machine Dip (Pain-Free)", "Rope Triceps Pressdown", "Overhead Cable Triceps Ext", "Straight-Bar Pressdown", "Floor Press (Close-Grip)"],
+        Pull: ["Chest-Supported Machine / DB Row", "Neutral-Grip Lat Pulldown", "Seated Cable Row", "Straight-Arm Cable Pulldown", "Single-Arm Cable Row", "Incline DB Curl", "Hammer Curl", "Spider Curl (Incline)"],
+        Core: ["Heavy Suitcase Carry", "Dual-KB Rack Carry", "Dead Bug w/ Heel-Tap", "Forearm Plank (Exhale Brace)", "Pallof Press Hold", "Side Plank Iso"],
+        "Heart Rate": ["Jump Rope Intervals", "Elliptical Climb Intervals", "Peloton Zone 2 / Surge", "Treadmill Incline Walk", "Boxing Bag Burst"]
+      },
+      day10: {
+        Push: ["Half-Kneeling Landmine Press", "Neutral-Grip High-Incline DB Press", "Cable Shoulder Press", "Cable / DB Lateral Raise", "Machine Shoulder Press", "Front Raise (Light Plate)"],
+        Pull: ["Chest-Supported DB / Machine Row", "Neutral-Grip Lat Pulldown", "Straight-Arm Cable Pulldown", "Seated Cable Row", "Cable Face Pull w/ Ext. Rotation", "Chest-Supported Rear-Delt Fly", "Prone Y/T Raises"],
+        Core: ["Heavy Trap-Bar / KB Farmer's Carry", "Heavy Suitcase Carry", "Pallof Press Hold/Pulse", "Forearm Plank (Exhale Brace)", "Dead Bug Pause", "Cable Chop (Tall)"],
+        "Heart Rate": ["Jump Rope Intervals", "Elliptical Climb Intervals", "Boxing Bag / Mitts Burst", "Peloton Surge", "Backward Treadmill Walk"]
+      }
+    };
+
+    const ALL_DAY_KEYS = ["day1", "day2", "day3", "day4", "day5", "day6", "day7", "day8", "day9", "day10"];
+    const STORAGE_KEY = "six_week_workout_workbook_v2";
+
+    const defaultState = {
+      activeSheet: "week1",
+      activeDay: "day1",
+      stepPercent: 0.75,
+      openSections: { warmup: false, c1: true, c2: false, c3: false },
+      roundsCount: {},
+      warmupChecks: {},
+      setChecks: {},
+      roundChecks: {},
+      baselines: {},
+      swaps: {},
+      notes: {},
+      exerciseTags: {},
+      dailyCheckIns: {},
+      dayDates: {},
+      weekDayOrder: {},
+      weekSkippedDays: {},
+      dismissedSummaryBanner: {}
+    };
+
+    let state = loadState();
+    let swapCtx = null;
+    let activeRecognition = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneDefaultState();
+        return { ...cloneDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return cloneDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("localStorage save failed:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function weekNumberFromSheet(sheetKey) {
+      const m = /^week(\d+)$/.exec(String(sheetKey || ""));
+      return m ? Math.max(1, parseInt(m[1], 10)) : 1;
+    }
+
+    function getWeekMultiplier(weekKey) {
+      const wk = weekNumberFromSheet(weekKey);
+      return Math.pow(1 + Number(state.stepPercent || 0.75) / 100, wk - 1);
+    }
+
+    function getScaledTarget(ex, weekKey) {
+      if (!ex.scaleBase) return ex.target;
+      const val = Math.round(ex.scaleBase * getWeekMultiplier(weekKey));
+      return `${val} ${ex.scaleUnit} (base ${ex.target})`;
+    }
+
+    function getDisplayName(weekKey, dayKey, ex) {
+      const swapKey = `${weekKey}-${dayKey}-${ex.id}`;
+      return (state.swaps && state.swaps[swapKey]) || ex.name;
+    }
+
+    function getYouTubeUrl(name) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(name + " exercise form demonstration")}`;
+    }
+
+    function getSlotIcon(slot) {
+      const s = String(slot || "").toLowerCase();
+      if (s === "push") return "🙌";
+      if (s === "pull") return "🧗";
+      if (s === "core") return "🧱";
+      if (s === "heart rate") return "❤️";
+      return "•";
+    }
+
+    function formatShortDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      } catch {
+        return "";
+      }
+    }
+
+    function stampActiveDayDate(weekKey = state.activeSheet, dayKey = state.activeDay) {
+      if (weekKey === "guardrails") return;
+      if (!state.dayDates) state.dayDates = {};
+      const key = `${weekKey}-${dayKey}`;
+      if (!state.dayDates[key]) {
+        state.dayDates[key] = new Date().toISOString();
+        saveState();
+      }
+    }
+
+    function getWeekOrder(weekKey) {
+      if (!state.weekDayOrder) state.weekDayOrder = {};
+      const order = Array.isArray(state.weekDayOrder[weekKey])
+        ? state.weekDayOrder[weekKey].filter((k) => WORKOUT_DATA[k])
+        : [...ALL_DAY_KEYS];
+      ALL_DAY_KEYS.forEach((k) => {
+        if (!order.includes(k)) order.push(k);
+      });
+      return order;
+    }
+
+    function getWeekSkipped(weekKey) {
+      if (!state.weekSkippedDays) state.weekSkippedDays = {};
+      return Array.isArray(state.weekSkippedDays[weekKey])
+        ? state.weekSkippedDays[weekKey].filter((k) => WORKOUT_DATA[k])
+        : [];
+    }
+
+    function getVisibleDays(weekKey) {
+      const skipped = new Set(getWeekSkipped(weekKey));
+      return getWeekOrder(weekKey).filter((k) => !skipped.has(k));
+    }
+
+    // ============================================================
+    // GOOGLE SHEETS SYNC ENGINE
+    // ============================================================
+    const WorkoutSync = (() => {
+      let debounceTimer = null;
+      let isFlushing = false;
+
+      function isConfigured() {
+        return (
+          typeof GOOGLE_SHEET_WEBAPP_URL === "string" &&
+          GOOGLE_SHEET_WEBAPP_URL.startsWith("https://") &&
+          !GOOGLE_SHEET_WEBAPP_URL.includes("YOUR_GOOGLE_APPS_SCRIPT_WEBAPP_URL_HERE")
+        );
+      }
+      function getLocalDateKey(ts = Date.now()) {
+        const d = new Date(ts);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function genId() {
+        return `ws-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+      }
+      function setBadge(cls, txt) {
+        const el = document.getElementById("gs-sync-badge");
+        if (!el) return;
+        el.className = `gs-sync-badge ${cls}`;
+        el.textContent = txt;
+      }
+      function readJSON(k, fb) {
+        try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+      }
+      function writeJSON(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+      }
+      function getSession() {
+        let s = readJSON(SYNC_STORAGE_KEYS.SESSION, null);
+        if (!s || !s.sessionId) {
+          const now = Date.now();
+          s = { sessionId: genId(), dateKey: getLocalDateKey(now), startedAt: new Date(now).toISOString(), lastActivityTimestamp: now, status: "In Progress" };
+          writeJSON(SYNC_STORAGE_KEYS.SESSION, s);
+        }
+        return s;
+      }
+      function newSession() {
+        const now = Date.now();
+        const s = { sessionId: genId(), dateKey: getLocalDateKey(now), startedAt: new Date(now).toISOString(), lastActivityTimestamp: now, status: "In Progress" };
+        writeJSON(SYNC_STORAGE_KEYS.SESSION, s);
+        return s;
+      }
+      function enqueue(payload) {
+        const q = readJSON(SYNC_STORAGE_KEYS.QUEUE, []);
+        const idx = q.findIndex((x) => x.sessionId === payload.sessionId);
+        if (idx >= 0) q[idx] = payload; else q.push(payload);
+        writeJSON(SYNC_STORAGE_KEYS.QUEUE, q);
+      }
+      function dequeue(id) {
+        writeJSON(SYNC_STORAGE_KEYS.QUEUE, readJSON(SYNC_STORAGE_KEYS.QUEUE, []).filter((x) => x.sessionId !== id));
+      }
+      function buildPayload(s) {
+        return {
+          sessionId: s.sessionId,
+          workoutDate: s.dateKey,
+          startedAt: s.startedAt,
+          lastUpdatedAt: new Date(s.lastActivityTimestamp).toISOString(),
+          status: s.status,
+          rows: typeof window.extractWorkoutRows === "function" ? window.extractWorkoutRows() : []
+        };
+      }
+      async function post(payload) {
+        if (!isConfigured()) { enqueue(payload); setBadge("gs-local", "Saved locally"); return false; }
+        if (!navigator.onLine) { enqueue(payload); setBadge("gs-offline", "Offline · Queued"); return false; }
+        setBadge("gs-syncing", "Syncing...");
+        try {
+          await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+            method: "POST", mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          dequeue(payload.sessionId);
+          setBadge("gs-synced", "Synced to Drive ✓");
+          return true;
+        } catch {
+          enqueue(payload);
+          setBadge("gs-offline", "Offline · Queued");
+          return false;
+        }
+      }
+      async function flushQueue() {
+        if (isFlushing || !isConfigured() || !navigator.onLine) return;
+        const q = readJSON(SYNC_STORAGE_KEYS.QUEUE, []);
+        if (!q.length) return;
+        isFlushing = true;
+        try { for (const p of [...q]) { if (!(await post(p))) break; } } finally { isFlushing = false; }
+      }
+      function recordActivity() {
+        const s = getSession();
+        s.lastActivityTimestamp = Date.now();
+        s.dateKey = getLocalDateKey(s.lastActivityTimestamp);
+        s.status = "In Progress";
+        writeJSON(SYNC_STORAGE_KEYS.SESSION, s);
+        setBadge("gs-local", "Saved locally");
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => post(buildPayload(getSession())), SYNC_CONFIG.DEBOUNCE_MS);
+      }
+      function checkAutoCloseout(onReset) {
+        const s = readJSON(SYNC_STORAGE_KEYS.SESSION, null);
+        if (!s || !s.lastActivityTimestamp) return;
+        const now = Date.now();
+        const isNewDay = getLocalDateKey(now) !== s.dateKey;
+        const isExpired = now - s.lastActivityTimestamp >= SYNC_CONFIG.INACTIVITY_LIMIT_MS;
+        if ((isNewDay || isExpired) && s.status === "In Progress") {
+          clearTimeout(debounceTimer);
+          s.status = "Auto-Closed";
+          writeJSON(SYNC_STORAGE_KEYS.SESSION, s);
+          post(buildPayload(s));
+          newSession();
+          if (typeof onReset === "function") onReset();
+          setBadge("gs-local", "Saved locally");
+        }
+      }
+      async function finishWorkout() {
+        clearTimeout(debounceTimer);
+        stampActiveDayDate();
+        const s = getSession();
+        s.status = "Completed";
+        s.lastActivityTimestamp = Date.now();
+        writeJSON(SYNC_STORAGE_KEYS.SESSION, s);
+        await post(buildPayload(s));
+        newSession();
+        render();
+        showToast("Workout marked Completed & synced ✓");
+      }
+      function init(onReset) {
+        checkAutoCloseout(onReset);
+        window.addEventListener("online", flushQueue);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") { checkAutoCloseout(onReset); flushQueue(); }
+        });
+        setInterval(() => checkAutoCloseout(onReset), 60000);
+        if (navigator.onLine && isConfigured()) flushQueue();
+      }
+      return { init, recordActivity, finishWorkout };
+    })();
+
+    window.extractWorkoutRows = () => {
+      if (state.activeSheet === "guardrails") return [];
+      return buildRows([state.activeSheet], state.activeDay).map((r) => ({
+        week: r[0], day: r[1], circuit: r[3], slot: r[4], exercise: r[5],
+        setsCompleted: r[7], reps: r[6], weight: r[8], notes: [r[9], r[10]].filter(Boolean).join(" | ")
+      }));
+    };
+
+    // ============================================================
+    // RENDERING
+    // ============================================================
+    function updateDayPillLabels(weekKey) {
+      const nav = document.getElementById("day-nav");
+      if (!nav) return;
+      if (weekKey === "guardrails") {
+        nav.innerHTML = "";
+        return;
+      }
+      const visible = getVisibleDays(weekKey);
+      const skipped = getWeekSkipped(weekKey);
+
+      nav.innerHTML = visible.map((dk) => {
+        const day = WORKOUT_DATA[dk];
+        const stamped = state.dayDates && state.dayDates[`${weekKey}-${dk}`];
+        const shortDate = stamped ? formatShortDate(stamped) : "";
+        const label = shortDate ? `${day.dayLabel} • ${shortDate}` : day.dayLabel;
+        const canRemove = visible.length > 1;
+        return `
+          <div class="day-pill ${dk === state.activeDay ? "active" : ""}" data-day="${dk}" role="button" tabindex="0">
+            <span>${label}</span>
+            ${canRemove ? `<button type="button" class="pill-remove" data-skip-day="${dk}" title="Skip ${day.dayLabel} this week" aria-label="Skip ${day.dayLabel}">×</button>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      nav.querySelectorAll(".day-pill").forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          if (e.target.closest("[data-skip-day]")) return;
+          state.activeDay = pill.dataset.day;
+          saveState();
+          render();
+        });
+      });
+
+      nav.querySelectorAll("[data-skip-day]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dk = btn.dataset.skipDay;
+          if (!state.weekSkippedDays) state.weekSkippedDays = {};
+          const curSkipped = new Set(getWeekSkipped(weekKey));
+          curSkipped.add(dk);
+          state.weekSkippedDays[weekKey] = Array.from(curSkipped);
+          const nextVisible = getVisibleDays(weekKey);
+          if (state.activeDay === dk && nextVisible.length > 0) state.activeDay = nextVisible[0];
+          saveState();
+          render();
+          showToast(`Skipped ${WORKOUT_DATA[dk].dayLabel} for ${weekKey.toUpperCase()}`);
+        });
+      });
+
+      const skippedRow = document.getElementById("skipped-days-row");
+      const skippedList = document.getElementById("skipped-days-list");
+      if (skippedRow && skippedList) {
+        if (skipped.length === 0) {
+          skippedRow.classList.add("hidden");
+          skippedList.innerHTML = "";
+        } else {
+          skippedRow.classList.remove("hidden");
+          skippedList.innerHTML = skipped.map((dk) => `<button type="button" class="mini-ctrl-btn" data-restore-day="${dk}">+ ${WORKOUT_DATA[dk].dayLabel}</button>`).join("");
+          skippedList.querySelectorAll("[data-restore-day]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const dk = btn.dataset.restoreDay;
+              state.weekSkippedDays[weekKey] = getWeekSkipped(weekKey).filter((k) => k !== dk);
+              state.activeDay = dk;
+              saveState();
+              render();
+              showToast(`Restored ${WORKOUT_DATA[dk].dayLabel}`);
+            });
+          });
+        }
+      }
+    }
+
+    function renderGuardrails() {
+      document.getElementById("active-week-title").textContent = "Guardrails & 4-Way Spine";
+      document.getElementById("app-content").innerHTML = `
+        <section class="card">
+          <h2 class="day-title">4-Way Spine Tolerance (@movementgems)</h2>
+          <ul class="gr-list">
+            <li><strong>Flexion:</strong> Controlled Jefferson curls &amp; supported pad/bar forward folds (pain-free ≤3/10).</li>
+            <li><strong>Extension:</strong> Back-extension / NordBench &amp; elevated hip-flexor lean-backs.</li>
+            <li><strong>Side-Bend / Lateral:</strong> Suitcase carries, side-biased back extensions, Copenhagen &amp; side planks.</li>
+            <li><strong>Brace:</strong> Farmer's carries, rack carries, Pallof presses, forearm planks &amp; L-sit holds.</li>
+          </ul>
+        </section>
+        <section class="card">
+          <h2 class="day-title">Joint &amp; Equipment Guardrails</h2>
+          <ul class="gr-list">
+            <li><strong>Sunday-Only Sleds:</strong> All heavy sled pushes and backward sled drags are isolated to the <em>Legs + Sleds</em> workout.</li>
+            <li><strong>Shoulder-Safe Pressing:</strong> Prefer neutral-grip DBs, half-kneeling landmine presses, and cable angles. Skip overhead carries if anything pinches.</li>
+            <li><strong>Lower-Back Rule:</strong> Use chest-supported rows, split squats, leg presses, and curls instead of heavy fatigued barbell hinges.</li>
+            <li><strong>ATG Progression:</strong> Elevate your front foot or heel on ATG split squats/step-ups until pain-free, then lower over weeks.</li>
+          </ul>
+        </section>
+      `;
+    }
+
+    function renderDay(weekKey, dayKey) {
+      const day = WORKOUT_DATA[dayKey];
+      if (!day) return;
+
+      const stampedIso = (state.dayDates && state.dayDates[`${weekKey}-${dayKey}`]) || "";
+      const stampedLabel = stampedIso ? formatShortDate(stampedIso) : "";
+      const visible = getVisibleDays(weekKey);
+      const curIdx = visible.indexOf(dayKey);
+
+      // Progress calculation
+      let totalSets = 0, doneSets = 0;
+      let totalCircuitSets = 0, doneCircuitSets = 0;
+      WARMUP_DATA.forEach((w) => {
+        totalSets++;
+        if (state.warmupChecks[`${weekKey}-${dayKey}-${w.id}`]) doneSets++;
+      });
+      day.circuits.forEach((c) => {
+        const rc = state.roundsCount[`${weekKey}-${dayKey}-${c.id}`] || c.defaultRounds;
+        c.exercises.forEach((ex) => {
+          for (let r = 1; r <= rc; r++) {
+            totalSets++;
+            totalCircuitSets++;
+            if (state.setChecks[`${weekKey}-${dayKey}-${c.id}-${ex.id}-s${r}`]) {
+              doneSets++;
+              doneCircuitSets++;
+            }
+          }
+        });
+      });
+      const pct = totalSets ? Math.round((doneSets / totalSets) * 100) : 0;
+      const allCircuitsDone = totalCircuitSets > 0 && doneCircuitSets === totalCircuitSets;
+      const bannerKey = `${weekKey}-${dayKey}`;
+      const showSummaryBanner = allCircuitsDone && !(state.dismissedSummaryBanner && state.dismissedSummaryBanner[bannerKey]);
+
+      let html = `
+        ${showSummaryBanner ? `
+          <div class="summary-flash-banner" role="alert">
+            <span class="summary-flash-text">All circuits complete! Take a moment to fill out your post-workout summary below.</span>
+            <button type="button" class="summary-flash-close" id="dismiss-summary-banner" aria-label="Dismiss banner">×</button>
+          </div>
+        ` : ""}
+        <section class="card day-banner">
+          <div>
+            <h2 class="day-title">${day.title}</h2>
+            <p class="day-sub">${day.subtitle}</p>
+          </div>
+          <div class="banner-actions">
+            ${stampedLabel ? `<span class="pill pill-emerald">Logged: ${stampedLabel}</span>` : ""}
+            <span class="pill ${day.badgeClass}">${day.badge}</span>
+            ${curIdx > 0 ? `<button type="button" class="mini-ctrl-btn" id="move-day-left">‹ Earlier</button>` : ""}
+            ${curIdx < visible.length - 1 ? `<button type="button" class="mini-ctrl-btn" id="move-day-right">Later ›</button>` : ""}
+            ${visible.length > 1 ? `<button type="button" class="mini-ctrl-btn danger" id="skip-this-day">Skip</button>` : ""}
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-meta"><span>Workout Progress</span><span>${doneSets} / ${totalSets} (${pct}%)</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </div>
+        </section>
+      `;
+
+      // Warm-up Accordion
+      const wuOpen = !!state.openSections.warmup;
+      const wuDone = WARMUP_DATA.filter((w) => state.warmupChecks[`${weekKey}-${dayKey}-${w.id}`]).length;
+      html += `
+        <section class="accordion acc-warmup">
+          <button type="button" class="acc-header" data-acc="warmup" aria-expanded="${wuOpen}">
+            <div>
+              <p class="acc-title">15-Min Warm-Up &amp; ATG Primer</p>
+              <p class="acc-meta">${wuDone} / ${WARMUP_DATA.length} completed</p>
+            </div>
+            <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="acc-body ${wuOpen ? "" : "hidden"}">
+            ${WARMUP_DATA.map((w) => {
+              const checked = !!state.warmupChecks[`${weekKey}-${dayKey}-${w.id}`];
+              return `
+                <label class="warmup-item">
+                  <input type="checkbox" data-wu="${w.id}" ${checked ? "checked" : ""} />
+                  <div class="warmup-info">
+                    <p class="warmup-title">${w.time} • ${w.title}</p>
+                    <p class="warmup-desc">${w.desc}</p>
+                  </div>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+
+      // Circuits
+      day.circuits.forEach((c) => {
+        const isOpen = !!state.openSections[c.id];
+        const rc = state.roundsCount[`${weekKey}-${dayKey}-${c.id}`] || c.defaultRounds;
+        let doneR = 0;
+        for (let r = 1; r <= rc; r++) {
+          if (state.roundChecks[`${weekKey}-${dayKey}-${c.id}-r${r}`]) doneR++;
+        }
+
+        html += `
+          <section class="accordion acc-${c.id}">
+            <button type="button" class="acc-header" data-acc="${c.id}" aria-expanded="${isOpen}">
+              <div>
+                <p class="acc-title">${c.name}</p>
+                <p class="acc-meta">${doneR} / ${rc} Rounds completed</p>
+              </div>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="acc-body ${isOpen ? "" : "hidden"}">
+              <div class="round-bar">
+                <div class="round-pills">
+                  ${Array.from({ length: rc }, (_, i) => i + 1).map((r) => {
+                    const rDone = !!state.roundChecks[`${weekKey}-${dayKey}-${c.id}-r${r}`];
+                    return `<button type="button" class="round-pill ${rDone ? "done" : ""}" data-round="${c.id}|${r}">R${r}</button>`;
+                  }).join("")}
+                </div>
+                <div class="round-counter">
+                  <button type="button" class="rc-btn" data-rc="${c.id}|-1">-</button>
+                  <span>${rc} Rds</span>
+                  <button type="button" class="rc-btn" data-rc="${c.id}|1">+</button>
+                </div>
+              </div>
+
+              ${c.exercises.map((ex) => {
+                const dispName = getDisplayName(weekKey, dayKey, ex);
+                const isSwapped = !!(state.swaps && state.swaps[`${weekKey}-${dayKey}-${ex.id}`]);
+                const baseKey = `${dayKey}-${ex.id}`;
+                const baseVal = state.baselines[baseKey] || "";
+                const mult = getWeekMultiplier(weekKey);
+                const calcVal = baseVal && !isNaN(parseFloat(baseVal)) ? (parseFloat(baseVal) * mult).toFixed(1) : "";
+                const noteKey = `${weekKey}-${dayKey}-${ex.id}`;
+                const noteVal = state.notes[noteKey] || "";
+                const selTags = new Set(state.exerciseTags[noteKey] || []);
+
+                return `
+                  <article class="ex-card">
+                    <div class="ex-top">
+                      <div>
+                        <span class="slot-badge slot-${ex.slot.replace(/\s+/g, '')}"><span aria-hidden="true">${getSlotIcon(ex.slot)}</span>${ex.slot}</span>
+                        <div>
+                          <button type="button" class="ex-name-btn" data-swap="${c.id}|${ex.id}">
+                            <span>${dispName}</span>
+                            <span class="swap-hint">${isSwapped ? "Swapped ⇄" : "⇄ Swap"}</span>
+                          </button>
+                        </div>
+                        <div class="ex-target">${getScaledTarget(ex, weekKey)}</div>
+                      </div>
+                      <a class="yt-link" href="${getYouTubeUrl(dispName)}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                    </div>
+
+                    <div class="set-row">
+                      ${Array.from({ length: rc }, (_, i) => i + 1).map((r) => {
+                        const sDone = !!state.setChecks[`${weekKey}-${dayKey}-${c.id}-${ex.id}-s${r}`];
+                        return `<button type="button" class="set-btn ${sDone ? "done" : ""}" data-set="${c.id}|${ex.id}|${r}">S${r}</button>`;
+                      }).join("")}
+                    </div>
+
+                    <div class="baseline-row">
+                      <input type="text" class="baseline-input" data-base="${baseKey}" value="${baseVal}" placeholder="W1 baseline (lb/yd/sec)" />
+                      ${calcVal ? `<span class="overload-calc">W${weekNumberFromSheet(weekKey)} Target: ${calcVal}</span>` : ""}
+                    </div>
+
+                    <div class="tag-row">
+                      ${QUICK_TAGS.map((t) => `<button type="button" class="tag-chip ${selTags.has(t) ? "active" : ""}" data-tag="${noteKey}|${t}">${t}</button>`).join("")}
+                    </div>
+
+                    <div class="note-row">
+                      <input type="text" class="note-input" data-note="${noteKey}" value="${noteVal}" placeholder="Optional quick note..." />
+                      <button type="button" class="mic-btn" data-mic="${noteKey}" title="Dictate note" aria-label="Dictate note">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      // Post-Workout Daily Check-In Card
+      const ciKey = `${weekKey}-${dayKey}`;
+      const ci = state.dailyCheckIns[ciKey] || {};
+      const qs = [
+        { k: "energy", label: "Energy & Power" },
+        { k: "back", label: "Lower Back Feel" },
+        { k: "shoulder", label: "Shoulder Feel" },
+        { k: "mobility", label: "Mobility & Joints" }
+      ];
+      html += `
+        <section class="card" id="post-workout-checkin">
+          <h3 class="acc-title">Post-Workout Check-In</h3>
+          <div class="checkin-grid">
+            ${qs.map((q) => `
+              <div class="checkin-item">
+                <span class="checkin-q">${q.label}</span>
+                <div class="emoji-row">
+                  ${["🤩","😄","😐","😕","😣"].map((em) => `<button type="button" class="emoji-btn ${ci[q.k] === em ? "active" : ""}" data-ci="${q.k}|${em}">${em}</button>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="voice-box">
+            <button type="button" class="action-btn blue" id="ci-voice-btn">Tap to Speak Check-In Note</button>
+            <textarea class="voice-textarea" id="ci-voice-text" placeholder="How did things feel? Any twinges, wins, or swaps needed...">${ci.voiceNote || ""}</textarea>
+          </div>
+        </section>
+      `;
+
+      document.getElementById("app-content").innerHTML = html;
+      bindDayEvents(weekKey, dayKey);
+    }
+
+    function bindDayEvents(weekKey, dayKey) {
+      const day = WORKOUT_DATA[dayKey];
+
+      // Dismiss flashing post-workout summary banner
+      const dismissBannerBtn = document.getElementById("dismiss-summary-banner");
+      if (dismissBannerBtn) {
+        dismissBannerBtn.addEventListener("click", () => {
+          if (!state.dismissedSummaryBanner) state.dismissedSummaryBanner = {};
+          state.dismissedSummaryBanner[`${weekKey}-${dayKey}`] = true;
+          saveState();
+          renderDay(weekKey, dayKey);
+        });
+      }
+
+      // Accordions
+      document.querySelectorAll("[data-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.acc;
+          state.openSections[id] = !state.openSections[id];
+          saveState();
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Move / Skip
+      const moveLeft = document.getElementById("move-day-left");
+      if (moveLeft) moveLeft.addEventListener("click", () => {
+        const order = getWeekOrder(weekKey);
+        const vis = getVisibleDays(weekKey);
+        const vIdx = vis.indexOf(dayKey);
+        if (vIdx > 0) {
+          const i1 = order.indexOf(dayKey), i2 = order.indexOf(vis[vIdx - 1]);
+          [order[i1], order[i2]] = [order[i2], order[i1]];
+          state.weekDayOrder[weekKey] = order;
+          saveState(); render();
+        }
+      });
+      const moveRight = document.getElementById("move-day-right");
+      if (moveRight) moveRight.addEventListener("click", () => {
+        const order = getWeekOrder(weekKey);
+        const vis = getVisibleDays(weekKey);
+        const vIdx = vis.indexOf(dayKey);
+        if (vIdx < vis.length - 1) {
+          const i1 = order.indexOf(dayKey), i2 = order.indexOf(vis[vIdx + 1]);
+          [order[i1], order[i2]] = [order[i2], order[i1]];
+          state.weekDayOrder[weekKey] = order;
+          saveState(); render();
+        }
+      });
+      const skipBtn = document.getElementById("skip-this-day");
+      if (skipBtn) skipBtn.addEventListener("click", () => {
+        const cur = new Set(getWeekSkipped(weekKey));
+        cur.add(dayKey);
+        state.weekSkippedDays[weekKey] = Array.from(cur);
+        const vis = getVisibleDays(weekKey);
+        if (vis.length) state.activeDay = vis[0];
+        saveState(); render();
+        showToast(`Skipped ${day.dayLabel} for ${weekKey.toUpperCase()}`);
+      });
+
+      // Warm-up checkboxes
+      document.querySelectorAll("[data-wu]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          state.warmupChecks[`${weekKey}-${dayKey}-${cb.dataset.wu}`] = cb.checked;
+          if (cb.checked) stampActiveDayDate(weekKey, dayKey);
+          saveState();
+          WorkoutSync.recordActivity();
+          updateDayPillLabels(weekKey);
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Round counter +/-
+      document.querySelectorAll("[data-rc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [cid, delta] = btn.dataset.rc.split("|");
+          const c = day.circuits.find((x) => x.id === cid);
+          const key = `${weekKey}-${dayKey}-${cid}`;
+          const next = Math.min(5, Math.max(1, (state.roundsCount[key] || c.defaultRounds) + parseInt(delta, 10)));
+          state.roundsCount[key] = next;
+          saveState();
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Round pills (bi-directional sync: toggles all sets in that round)
+      document.querySelectorAll("[data-round]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [cid, rStr] = btn.dataset.round.split("|");
+          const r = parseInt(rStr, 10);
+          const rKey = `${weekKey}-${dayKey}-${cid}-r${r}`;
+          const nextState = !state.roundChecks[rKey];
+          state.roundChecks[rKey] = nextState;
+          const c = day.circuits.find((x) => x.id === cid);
+          c.exercises.forEach((ex) => {
+            state.setChecks[`${weekKey}-${dayKey}-${cid}-${ex.id}-s${r}`] = nextState;
+          });
+          if (nextState) stampActiveDayDate(weekKey, dayKey);
+          saveState();
+          WorkoutSync.recordActivity();
+          updateDayPillLabels(weekKey);
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Set buttons (bi-directional sync: auto-checks round when all sets done)
+      document.querySelectorAll("[data-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [cid, exId, rStr] = btn.dataset.set.split("|");
+          const r = parseInt(rStr, 10);
+          const sKey = `${weekKey}-${dayKey}-${cid}-${exId}-s${r}`;
+          const nextVal = !state.setChecks[sKey];
+          state.setChecks[sKey] = nextVal;
+          const c = day.circuits.find((x) => x.id === cid);
+          const allDone = c.exercises.every((ex) => !!state.setChecks[`${weekKey}-${dayKey}-${cid}-${ex.id}-s${r}`]);
+          state.roundChecks[`${weekKey}-${dayKey}-${cid}-r${r}`] = allDone;
+          if (nextVal) stampActiveDayDate(weekKey, dayKey);
+          saveState();
+          WorkoutSync.recordActivity();
+          updateDayPillLabels(weekKey);
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Baselines
+      document.querySelectorAll("[data-base]").forEach((inp) => {
+        inp.addEventListener("change", () => {
+          state.baselines[inp.dataset.base] = inp.value.trim();
+          saveState();
+          WorkoutSync.recordActivity();
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Quick tags
+      document.querySelectorAll("[data-tag]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [noteKey, tag] = btn.dataset.tag.split("|");
+          const cur = new Set(state.exerciseTags[noteKey] || []);
+          if (cur.has(tag)) cur.delete(tag); else cur.add(tag);
+          state.exerciseTags[noteKey] = Array.from(cur);
+          saveState();
+          WorkoutSync.recordActivity();
+          renderDay(weekKey, dayKey);
+        });
+      });
+
+      // Notes
+      document.querySelectorAll("[data-note]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          state.notes[inp.dataset.note] = inp.value;
+          saveState();
+          WorkoutSync.recordActivity();
+        });
+      });
+
+      // Exercise Mic Dictation
+      document.querySelectorAll("[data-mic]").forEach((btn) => {
+        btn.addEventListener("click", () => startDictation(btn, (txt) => {
+          const k = btn.dataset.mic;
+          state.notes[k] = (state.notes[k] ? state.notes[k] + " " : "") + txt;
+          saveState();
+          WorkoutSync.recordActivity();
+          renderDay(weekKey, dayKey);
+        }));
+      });
+
+      // Click-to-Swap
+      document.querySelectorAll("[data-swap]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [cid, exId] = btn.dataset.swap.split("|");
+          openSwapModal(weekKey, dayKey, cid, exId);
+        });
+      });
+
+      // Daily Check-in
+      const ciKey = `${weekKey}-${dayKey}`;
+      document.querySelectorAll("[data-ci]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [k, em] = btn.dataset.ci.split("|");
+          if (!state.dailyCheckIns[ciKey]) state.dailyCheckIns[ciKey] = {};
+          state.dailyCheckIns[ciKey][k] = em;
+          saveState();
+          WorkoutSync.recordActivity();
+          renderDay(weekKey, dayKey);
+        });
+      });
+      const ciText = document.getElementById("ci-voice-text");
+      if (ciText) ciText.addEventListener("input", () => {
+        if (!state.dailyCheckIns[ciKey]) state.dailyCheckIns[ciKey] = {};
+        state.dailyCheckIns[ciKey].voiceNote = ciText.value;
+        saveState();
+        WorkoutSync.recordActivity();
+      });
+      const ciVoiceBtn = document.getElementById("ci-voice-btn");
+      if (ciVoiceBtn) ciVoiceBtn.addEventListener("click", () => startDictation(ciVoiceBtn, (txt) => {
+        if (!state.dailyCheckIns[ciKey]) state.dailyCheckIns[ciKey] = {};
+        state.dailyCheckIns[ciKey].voiceNote = (state.dailyCheckIns[ciKey].voiceNote ? state.dailyCheckIns[ciKey].voiceNote + " " : "") + txt;
+        saveState();
+        WorkoutSync.recordActivity();
+        renderDay(weekKey, dayKey);
+      }));
+    }
+
+    function startDictation(btn, onText) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("Voice dictation not supported in this browser."); return; }
+      if (activeRecognition) { activeRecognition.stop(); activeRecognition = null; return; }
+      const rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      activeRecognition = rec;
+      btn.classList.add("recording");
+      rec.onresult = (e) => {
+        const txt = e.results[0][0].transcript;
+        if (txt) onText(txt);
+      };
+      rec.onerror = () => showToast("Voice capture cancelled.");
+      rec.onend = () => { btn.classList.remove("recording"); activeRecognition = null; };
+      rec.start();
+    }
+
+    // ============================================================
+    // SWAP MODAL
+    // ============================================================
+    function openSwapModal(weekKey, dayKey, cid, exId) {
+      const day = WORKOUT_DATA[dayKey];
+      const c = day.circuits.find((x) => x.id === cid);
+      const ex = c.exercises.find((x) => x.id === exId);
+      swapCtx = { weekKey, dayKey, cid, exId, ex };
+
+      document.getElementById("swap-modal-title").textContent = `Swap: ${ex.name}`;
+      document.getElementById("swap-modal-sub").textContent = `${day.muscleGroup} • ${ex.slot}`;
+      document.getElementById("swap-custom-input").value = "";
+
+      const list = (SWAP_LIBRARY[dayKey] && SWAP_LIBRARY[dayKey][ex.slot]) || [];
+      const curName = getDisplayName(weekKey, dayKey, ex);
+      const listEl = document.getElementById("swap-modal-list");
+      listEl.innerHTML = list.map((name) => `<button type="button" class="swap-opt ${name === curName ? "active" : ""}" data-pick="${name}">${name}</button>`).join("");
+
+      listEl.querySelectorAll("[data-pick]").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (!state.swaps) state.swaps = {};
+          state.swaps[`${weekKey}-${dayKey}-${exId}`] = b.dataset.pick;
+          saveState();
+          WorkoutSync.recordActivity();
+          closeSwapModal();
+          renderDay(weekKey, dayKey);
+          showToast(`Swapped to ${b.dataset.pick}`);
+        });
+      });
+
+      document.getElementById("swap-modal").classList.remove("hidden");
+    }
+
+    function closeSwapModal() {
+      document.getElementById("swap-modal").classList.add("hidden");
+      swapCtx = null;
+    }
+
+    document.getElementById("swap-modal-close").addEventListener("click", closeSwapModal);
+    document.getElementById("swap-modal").addEventListener("click", (e) => {
+      if (e.target.id === "swap-modal") closeSwapModal();
+    });
+    document.getElementById("swap-custom-save").addEventListener("click", () => {
+      const val = document.getElementById("swap-custom-input").value.trim();
+      if (!val || !swapCtx) return;
+      state.swaps[`${swapCtx.weekKey}-${swapCtx.dayKey}-${swapCtx.exId}`] = val;
+      saveState();
+      WorkoutSync.recordActivity();
+      const { weekKey, dayKey } = swapCtx;
+      closeSwapModal();
+      renderDay(weekKey, dayKey);
+      showToast(`Swapped to ${val}`);
+    });
+    document.getElementById("swap-reset-btn").addEventListener("click", () => {
+      if (!swapCtx) return;
+      delete state.swaps[`${swapCtx.weekKey}-${swapCtx.dayKey}-${swapCtx.exId}`];
+      saveState();
+      WorkoutSync.recordActivity();
+      const { weekKey, dayKey } = swapCtx;
+      closeSwapModal();
+      renderDay(weekKey, dayKey);
+      showToast("Reset to default exercise");
+    });
+
+    // ============================================================
+    // EXPORTS (CSV & TSV)
+    // ============================================================
+    function buildRows(weekKeys, onlyDay = null) {
+      const rows = [];
+      weekKeys.forEach((wk) => {
+        const dayKeys = onlyDay ? [onlyDay] : getVisibleDays(wk);
+        dayKeys.forEach((dk) => {
+          const day = WORKOUT_DATA[dk];
+          if (!day) return;
+          const loggedDate = (state.dayDates && state.dayDates[`${wk}-${dk}`]) ? formatShortDate(state.dayDates[`${wk}-${dk}`]) : "";
+          day.circuits.forEach((c) => {
+            const rc = state.roundsCount[`${wk}-${dk}-${c.id}`] || c.defaultRounds;
+            c.exercises.forEach((ex) => {
+              const disp = getDisplayName(wk, dk, ex);
+              let done = 0;
+              for (let r = 1; r <= rc; r++) if (state.setChecks[`${wk}-${dk}-${c.id}-${ex.id}-s${r}`]) done++;
+              const nKey = `${wk}-${dk}-${ex.id}`;
+              const baseVal = state.baselines[`${dk}-${ex.id}`] || "";
+              const tags = (state.exerciseTags[nKey] || []).join(", ");
+              const note = state.notes[nKey] || "";
+              rows.push([wk.toUpperCase(), day.dayLabel, loggedDate, c.name, ex.slot, disp, getScaledTarget(ex, wk), `${done}/${rc}`, baseVal, tags, note, getYouTubeUrl(disp)]);
+            });
+          });
+        });
+      });
+      return rows;
+    }
+
+    function downloadCSV(filename, weekKeys) {
+      const headers = ["Week", "Workout", "Logged Date", "Circuit", "Slot", "Exercise", "Target", "Sets Done", "Baseline", "Tags", "Notes", "YouTube"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const csv = [headers.map(esc).join(","), ...buildRows(weekKeys).map((r) => r.map(esc).join(","))].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    document.getElementById("export-csv-week").addEventListener("click", () => {
+      const wk = state.activeSheet === "guardrails" ? "week1" : state.activeSheet;
+      downloadCSV(`workout_${wk}.csv`, [wk]);
+    });
+    document.getElementById("export-csv-all").addEventListener("click", () => {
+      downloadCSV("workout_all_6_weeks.csv", ["week1","week2","week3","week4","week5","week6"]);
+    });
+    document.getElementById("copy-sheets-btn").addEventListener("click", () => {
+      const headers = ["Week", "Workout", "Logged Date", "Circuit", "Slot", "Exercise", "Target", "Sets Done", "Baseline", "Tags", "Notes", "YouTube"];
+      const wks = state.activeSheet === "guardrails" ? ["week1","week2","week3","week4","week5","week6"] : [state.activeSheet];
+      const tsv = [headers.join("\t"), ...buildRows(wks).map((r) => r.join("\t"))].join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = tsv; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); document.body.removeChild(ta);
+      showToast("Copied! Paste directly into Google Sheets");
+    });
+
+    // ============================================================
+    // TIMER & GLOBAL CONTROLS
+    // ============================================================
+    let timerSec = 60, timerInit = 60, timerId = null;
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+      const s = String(timerSec % 60).padStart(2, "0");
+      document.getElementById("timer-display").textContent = `${m}:${s}`;
+    }
+    document.getElementById("timer-start").addEventListener("click", () => {
+      if (timerId) {
+        clearInterval(timerId); timerId = null;
+        document.getElementById("timer-start").textContent = "Start";
+      } else {
+        stampActiveDayDate();
+        updateDayPillLabels(state.activeSheet);
+        document.getElementById("timer-start").textContent = "Pause";
+        timerId = setInterval(() => {
+          timerSec = Math.max(0, timerSec - 1);
+          updateTimerUI();
+          if (timerSec === 0) {
+            clearInterval(timerId); timerId = null;
+            document.getElementById("timer-start").textContent = "Start";
+            showToast("Rest complete!");
+          }
+        }, 1000);
+      }
+    });
+    document.getElementById("timer-reset").addEventListener("click", () => {
+      clearInterval(timerId); timerId = null;
+      timerSec = timerInit; updateTimerUI();
+      document.getElementById("timer-start").textContent = "Start";
+    });
+    document.getElementById("timer-presets-toggle").addEventListener("click", () => {
+      document.getElementById("timer-presets").classList.toggle("hidden");
+    });
+    document.querySelectorAll("[data-sec]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        clearInterval(timerId); timerId = null;
+        timerInit = timerSec = parseInt(btn.dataset.sec, 10);
+        updateTimerUI();
+        document.getElementById("timer-start").textContent = "Start";
+      });
+    });
+
+    document.getElementById("tools-toggle").addEventListener("click", () => {
+      const d = document.getElementById("tools-drawer");
+      const open = d.classList.toggle("hidden");
+      document.getElementById("tools-toggle").setAttribute("aria-expanded", String(!open));
+    });
+
+    document.querySelectorAll("[data-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.stepPercent = parseFloat(btn.dataset.step);
+        saveState();
+        render();
+        showToast(`Weekly overload set to ${btn.dataset.step}%`);
+      });
+    });
+
+    document.getElementById("reset-day-btn").addEventListener("click", () => {
+      if (state.activeSheet === "guardrails") return;
+      const prefix = `${state.activeSheet}-${state.activeDay}-`;
+      [state.warmupChecks, state.setChecks, state.roundChecks].forEach((obj) => {
+        Object.keys(obj).forEach((k) => { if (k.startsWith(prefix)) delete obj[k]; });
+      });
+      if (state.dayDates) delete state.dayDates[`${state.activeSheet}-${state.activeDay}`];
+      saveState();
+      render();
+      showToast("Workout checks & date cleared");
+    });
+
+    document.getElementById("reset-week-btn").addEventListener("click", () => {
+      if (state.activeSheet === "guardrails") return;
+      const prefix = `${state.activeSheet}-`;
+      [state.warmupChecks, state.setChecks, state.roundChecks, state.dayDates].forEach((obj) => {
+        if (!obj) return;
+        Object.keys(obj).forEach((k) => { if (k.startsWith(prefix)) delete obj[k]; });
+      });
+      saveState();
+      render();
+      showToast("Week checks & dates cleared");
+    });
+
+    document.getElementById("finish-workout-btn").addEventListener("click", () => WorkoutSync.finishWorkout());
+
+    document.querySelectorAll(".sheet-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSheet = btn.dataset.sheet;
+        saveState();
+        render();
+      });
+    });
+
+    function render() {
+      document.querySelectorAll(".sheet-tab").forEach((t) => t.classList.toggle("active", t.dataset.sheet === state.activeSheet));
+      document.querySelectorAll("[data-step]").forEach((b) => b.classList.toggle("active", parseFloat(b.dataset.step) === Number(state.stepPercent)));
+
+      if (state.activeSheet === "guardrails") {
+        updateDayPillLabels("guardrails");
+        renderGuardrails();
+        return;
+      }
+
+      const weekKey = state.activeSheet;
+      const visible = getVisibleDays(weekKey);
+      if (visible.length > 0 && !visible.includes(state.activeDay)) {
+        state.activeDay = visible[0];
+        saveState();
+      }
+      const wk = weekNumberFromSheet(weekKey);
+      const pctInc = ((getWeekMultiplier(weekKey) - 1) * 100).toFixed(2);
+      document.getElementById("active-week-title").textContent = `Week ${wk} • +${pctInc}% • Sleds: Sun Only`;
+
+      updateDayPillLabels(weekKey);
+      renderDay(weekKey, state.activeDay);
+    }
+
+    // Boot
+    try {
+      WorkoutSync.init(() => {
+        const prefix = `${state.activeSheet}-${state.activeDay}-`;
+        [state.warmupChecks, state.setChecks, state.roundChecks].forEach((obj) => {
+          Object.keys(obj).forEach((k) => { if (k.startsWith(prefix)) delete obj[k]; });
+        });
+        saveState();
+        render();
+      });
+    } catch (e) {
+      console.warn("WorkoutSync init skipped:", e);
+    }
+    try { updateTimerUI(); } catch {}
+    render();
+  </script>
+</body>
+</html>
